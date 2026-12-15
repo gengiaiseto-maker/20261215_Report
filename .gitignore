@@ -1,0 +1,16 @@
+# Python / Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Data & Output Logs
+/data/
+lightning_logs/
+outputs/
+*.ckpt
+
+# IDE & OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json

@@ -1,0 +1,15 @@
+seed: 42
+
+data:
+  data_dir: ./data
+  batch_size: 64
+  num_workers: 0
+
+model:
+  hidden_dim: 64
+  latent_dim: 3
+  lr: 0.001
+
+trainer:
+  limit_train_batches: 10
+  max_epochs: 1

@@ -1,0 +1,49 @@
+[project]
+name = "pytorch-lightning-assignment"
+version = "0.1.0"
+description = "PyTorch Lightning AutoEncoder tutorial refactored with uv, Ruff, pytest and Dev Container"
+readme = "README.md"
+authors = [
+    { name = "Sota SHIMIZU", email = "s264922t@st.go.tuat.ac.jp" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "lightning>=2.6.6",
+    "numpy>=2.5.5",
+    "pyyaml>=6.0.5",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.4,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pl_autoencoder"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP", "SIM"]
+# `import lightning as L` / `functional as F` は PyTorch Lightning 公式の慣習表記のため許容
+ignore = ["N812"]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # Trainer 未接続で training_step を直接呼ぶ単体テストでは self.log() の警告が出るため抑制
+    'ignore:You are trying to `self.log\(\)`:UserWarning',
+]
